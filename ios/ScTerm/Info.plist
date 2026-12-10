@@ -20,8 +20,6 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
-	<key>ITSAppUsesNonExemptEncryption</key>
-	<true/>
 	<key>NSBluetoothAlwaysUsageDescription</key>
 	<string>Used to exchange keys in person and, in local mode, to pass messages between nearby devices.</string>
 	<key>NSCameraUsageDescription</key>
