@@ -1,0 +1,13 @@
+[package]
+name = "sc-ime"
+description = "Kana-kanji conversion, romaji and flick tables for the in-app keyboard (spec 7.7)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]

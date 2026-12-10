@@ -1,0 +1,21 @@
+[package]
+name = "sc-store"
+description = "Key hierarchy, passcode, wipe, trusted time (spec 7)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+minicbor = { version = "2.3.1", features = ["alloc", "derive"] }
+rusqlite = { version = "0.40", features = ["bundled"] }
+sc-crypto = { version = "0.1.0", path = "../sc-crypto" }
+thiserror = "2.0.21"
+zeroize = "1.9.1"
+
+[dev-dependencies]
+tempfile = "3.27.0"

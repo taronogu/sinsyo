@@ -1,0 +1,40 @@
+[package]
+name = "sc-tor"
+description = "Arti wrapper: per-contact onion services, link key, bridges (spec 9)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+arti-client = { version = "0.48", default-features = false, features = ["tokio", "rustls", "compression", "onion-service-client", "onion-service-service", "restricted-discovery", "vanguards", "keymgr", "ephemeral-keystore", "experimental-api", "onion-service-cli-extra", "pt-client", "bridge-client", "static-sqlite"] }
+futures = "0.3"
+log = "0.4.35"
+rand = "0.10"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+safelog = "0.10"
+sc-crypto = { path = "../sc-crypto" }
+sc-proto = { path = "../sc-proto" }
+thiserror = "2"
+tokio = { version = "1", features = ["io-util", "rt-multi-thread", "macros", "time", "sync"] }
+toml = "1"
+tor-cell = "0.48"
+tor-hscrypto = "0.48"
+tor-hsclient = "0.48"
+tor-hsservice = "0.48"
+tor-keymgr = "0.48"
+tor-llcrypto = "0.48"
+tor-netdir = "0.48"
+tor-rtcompat = "0.48"
+
+[dev-dependencies]
+env_logger = { version = "0.11", default-features = false, features = ["humantime"] }
+# With no subscriber set, Arti's tracing lines come out through `log`.
+# 受け手を設定しなければ、Arti の tracing の行が `log` から出る。
+tracing = { version = "0.1", features = ["log"] }
+tempfile = "3.27.0"
+tokio = { version = "1", features = ["io-util", "macros", "rt-multi-thread", "time"] }

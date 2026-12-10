@@ -1,0 +1,7 @@
+[toolchain]
+channel = "1.100.0"
+components = ["clippy", "rustfmt"]
+# Android for the app; the Linux ones for the mailbox on a Raspberry Pi and
+# for tests on servers (built with cargo-zigbuild).
+# Android はアプリ用。Linux は、Raspberry Pi の預かり役と、サーバーでの試験用。
+targets = ["aarch64-linux-android", "aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu"]

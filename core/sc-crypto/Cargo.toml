@@ -1,0 +1,28 @@
+[package]
+name = "sc-crypto"
+description = "Wrappers around audited primitives and the KDF labels (spec 3)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+argon2 = "0.6.0"
+chacha20poly1305 = "0.11.0"
+ed25519-dalek = "3.0.0"
+getrandom = "0.4.3"
+hkdf = "0.13.0"
+hmac = "0.13.0"
+libcrux-ml-kem = { version = "0.0.11", default-features = false, features = ["mlkem768"] }
+sha2 = "0.11.1"
+thiserror = "2.0.21"
+x25519-dalek = { version = "3.0.0", features = ["static_secrets"] }
+zeroize = "1.9.1"
+
+[dev-dependencies]
+hex = "0.4.3"
+shake = "0.1.0"

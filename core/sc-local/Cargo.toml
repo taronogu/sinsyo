@@ -1,0 +1,15 @@
+[package]
+name = "sc-local"
+description = "Local mode: envelopes carried from device to device without the internet (spec 18, 19)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+sc-crypto = { path = "../sc-crypto" }
+thiserror = "2"

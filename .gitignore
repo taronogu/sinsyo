@@ -1,0 +1,37 @@
+.DS_Store
+.claude/settings.local.json
+.claude/worktrees/
+
+# Build output / ビルド生成物
+build/
+target/
+.gradle/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+local.properties
+
+# Secrets / 秘密情報
+*.p8
+*.key
+*.keystore
+*.jks
+.env
+
+# Made by xcodegen from ios/project.yml / xcodegen が作る
+ios/ScTerm.xcodeproj/
+
+# Copied in by the build scripts from build/ime / ビルドのスクリプトが build/ime から写す
+android/app/src/main/assets/sc-ime.dict
+ios/Resources/sc-ime.bin
+
+# Written by tools/collect-licenses.py / tools/collect-licenses.py が書く
+ios/Generated/licenses/
+android/app/src/main/assets/licenses/
+__pycache__/
+
+# Made by store/compose.py, tools/store-shots.sh and store/video/make-*.py
+# store/ のスクリプトが作る
+store/screens/raw/
+store/screens/out/
+store/video/out/

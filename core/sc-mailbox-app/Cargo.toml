@@ -1,0 +1,53 @@
+[package]
+name = "sc-mailbox-app"
+description = "The PC mailbox app with a window: pairing QR, state, settings (spec 6.1)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "sc-mailbox-app"
+path = "src/main.rs"
+
+[dependencies]
+# The window. glow (OpenGL) keeps the program small; clipboard is for pasting
+# bridge lines. MIT OR Apache-2.0.
+# 画面。glow（OpenGL）はプログラムが小さい。clipboard はブリッジの行の貼り付け用。
+eframe = { version = "0.37", default-features = false, features = ["glow", "x11", "wayland", "clipboard"] }
+env_logger = { version = "0.11", default-features = false, features = ["humantime"] }
+# The pairing QR, as in sc-mailboxd. MIT OR Apache-2.0.
+# 組み合わせの QR。sc-mailboxd と同じ部品。
+qrcode = { version = "0.14", default-features = false }
+sc-engine = { path = "../sc-engine" }
+sc-mailbox = { path = "../sc-mailbox" }
+sc-mailboxd = { path = "../sc-mailboxd" }
+sc-tor = { path = "../sc-tor" }
+# The language the system is set to, for choosing the table of lines.
+# MIT OR Apache-2.0.
+# システムの言語。文言の表を選ぶため。
+sys-locale = "0.3"
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
+# With no subscriber set, Arti's tracing lines come out through `log`.
+# 受け手を設定しなければ、Arti の tracing の行が `log` から出る。
+tracing = { version = "0.1", features = ["log"] }
+
+# The `Run` key for "start at login". MIT.
+# 「ログイン時に起動」の `Run` キーを書く。
+[target.'cfg(windows)'.dependencies]
+winreg = "0.56"
+
+[dev-dependencies]
+# Opens screenshots of the window in tests. MIT OR Apache-2.0.
+# 試験で、ウィンドウのスクリーンショットを開く。
+image = { version = "0.25", default-features = false, features = ["png"] }
+# Reads the drawn QR back in tests. MIT OR Apache-2.0.
+# 試験で、描いた QR を読み戻す。
+rqrr = { version = "0.11", default-features = false }
+sc-e2e = { path = "../sc-e2e" }
+tempfile = "3"

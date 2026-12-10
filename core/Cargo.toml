@@ -1,0 +1,68 @@
+[workspace]
+resolver = "3"
+members = [
+    "sc-crypto",
+    "sc-proto",
+    "sc-kx",
+    "sc-ratchet",
+    "sc-store",
+    "sc-tor",
+    "sc-mailbox",
+    "sc-engine",
+    "sc-image",
+    "sc-ime",
+    "sc-voice",
+    "sc-voice/world-sys",
+    "sc-local",
+    "sc-ffi",
+    "sc-mailboxd",
+    "sc-mailbox-app",
+    "sc-e2e",
+]
+# The vendored crates keep their own tests; run them from their folders.
+# 取り込んだ部品の試験は、それぞれのフォルダーで動かす。
+exclude = ["vendor"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "GPL-3.0-or-later"
+publish = false
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+# Arti's onion-service and circuit crates with our own changes. `CHANGES.md` in
+# each folder lists them.
+# Arti のオニオンサービスと回線の部品に、自前の変更を入れたもの。変更点は
+# それぞれのフォルダーの `CHANGES.md` にある。
+[patch.crates-io]
+tor-hsservice = { path = "vendor/tor-hsservice" }
+tor-hsclient = { path = "vendor/tor-hsclient" }
+tor-circmgr = { path = "vendor/tor-circmgr" }
+tor-guardmgr = { path = "vendor/tor-guardmgr" }
+sysinfo = { path = "vendor/sysinfo" }
+
+# The registration puzzle (spec 6.5.3) interprets a hash program 65,536
+# times per try. Unoptimised, one try takes about a second, and every test
+# that registers pays it.
+# 登録の問題（仕様 6.5.3）は、1 回試すごとに、ハッシュのプログラムを 65,536 回解釈実行する。
+# 最適化なしでは 1 回に約 1 秒かかり、登録する試験が、そのたびに待つことになる。
+[profile.dev.package.equix]
+opt-level = 3
+
+[profile.dev.package.hashx]
+opt-level = 3
+
+# What ships: the phone's library goes from 39 MB to 20 MB, and carries no
+# symbol names.
+# 配布するもの。スマホ用のライブラリが 39 MB から 20 MB になり、シンボル名も含まない。
+[profile.release]
+strip = true
+lto = "thin"
+codegen-units = 1

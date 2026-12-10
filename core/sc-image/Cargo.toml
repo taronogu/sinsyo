@@ -1,0 +1,18 @@
+[package]
+name = "sc-image"
+description = "Redraws pictures before they are sent and decodes received ones (spec 8.3)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# JPEG only, written in Rust: bytes from a contact never reach the OS image
+# decoders. JPEG だけ。Rust で書かれている。連絡先から届いたバイト列を、OS の画像の復号に
+# 渡さない。
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+thiserror = "2"

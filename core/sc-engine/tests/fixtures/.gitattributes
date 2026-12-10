@@ -1,0 +1,3 @@
+# Samples of stored data: bytes, never text.
+# 保存データの見本。テキストではなく、バイト列として扱う。
+*/** binary

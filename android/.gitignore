@@ -1,0 +1,6 @@
+local.properties
+.gradle/
+build/
+app/build/
+# Built from core/ by tools/build-android.sh
+app/src/main/jniLibs/

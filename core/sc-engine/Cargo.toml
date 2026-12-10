@@ -1,0 +1,30 @@
+[package]
+name = "sc-engine"
+description = "The only API the apps call: contacts, sending, receiving, events."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+futures = "0.3"
+log = "0.4.35"
+minicbor = { version = "2.3.1", features = ["alloc", "derive"] }
+sc-crypto = { path = "../sc-crypto" }
+sc-kx = { path = "../sc-kx" }
+sc-local = { path = "../sc-local" }
+sc-mailbox = { path = "../sc-mailbox" }
+sc-proto = { path = "../sc-proto" }
+sc-ratchet = { path = "../sc-ratchet" }
+sc-store = { path = "../sc-store" }
+sc-tor = { path = "../sc-tor" }
+thiserror = "2"
+tokio = { version = "1", features = ["io-util", "rt-multi-thread", "macros", "time", "sync"] }
+zeroize = "1"
+
+[dev-dependencies]
+tempfile = "3"

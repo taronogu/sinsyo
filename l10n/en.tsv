@@ -1,0 +1,512 @@
+# Screen text in English, keyed by the Japanese wording in the code (tools/check-l10n.py).
+# One pair a line: Japanese<tab>English. {0}, {1} take values.
+# 画面の文言の英語。コードの日本語の文言が鍵。1 行に「日本語<タブ>英語」。{0}、{1} に値が入る。
+原音	original
+変換後	changed
+空白	space
+変換	conv
+確定	enter
+保管役	mailbox
+前頁	prev
+{0} 件	{0} items
+読込 {0} 通 · 重複 {1} · 新規 {2} · 自分宛 {3}。{4}	read {0} · known {1} · new {2} · for me {3}. {4}
+{0} {1} / 平均 {2}	{0} {1} / avg {2}
+tor: 接続中 ...	tor: connecting ...
+処理中	working
+中継応答待機	waiting for relay
+中継応答	relay answered
+直接接続不可 · Snowflake 切替	direct blocked · switching to Snowflake
+Tor 経路構築中。通常 10-30 秒。超過時: 接続方法変更可	building Tor circuit. usually 10-30 s. if longer: change the route
+ble: 相手端末接続中 ...	ble: connecting to peer ...
+kx: 鍵交換中 ...	kx: exchanging keys ...
+mailbox: 登録中 ...	mailbox: registering ...
+Bluetooth 無効。要端末 Bluetooth 有効化	Bluetooth is off. turn it on in the device settings
+Bluetooth 権限ー未許可。交換不可。要端末設定「Bluetooth」許可	no Bluetooth permission. exchange unavailable. turn on "Bluetooth" for this app in the device settings
+カメラ権限ー未許可。QR 読取不可。要端末設定「カメラ」許可	no camera permission. QR scan unavailable. turn on "Camera" for this app in the device settings
+接続失敗	connection failed
+回線断。送受信不可。復旧待機	offline. no sending or receiving. waiting for the network
+パスコード不一致。残	wrong passcode. tries left:
+端末鍵・保存領域ー使用不可。再試行可。不可時: 全消去	device key or storage cannot be used. try again; if it keeps failing: wipe all
+全連絡先・全履歴ー消去。初回設定開始	all contacts and history are erased. set-up starts over
+試行不可。残	no tries now. wait:
+入力不正	invalid input
+端末画面ロック未設定。押収時ー鍵保護低下	device has no screen lock. keys are weaker if it is seized
+推奨: 画面ロック設定後ー初回設定	advice: set a screen lock, then set up
+未入力	nothing typed
+相手未選択	no contact chosen
+失敗	failed
+保存完了	saved
+保存中	saving
+交換中止。新番号ー再実行	exchange stopped. retry with a new number
+絵記号不一致。登録中止	symbols differ. not registered
+名称未設定	unnamed
+保存完了。次回解錠時ー適用	saved. applies at next unlock
+接続方法変更	change route
+直接接続不可。Snowflake 経由接続	direct blocked. connected via Snowflake
+直接接続不可時 Snowflake 切替	Snowflake when direct fails
+有効	on
+無効	off
+Tor 遮断環境: 接続不可	where Tor is blocked: no connection
+保管役ー接続中	mailbox: connecting
+保管役ー受信中	mailbox: receiving
+受信完了。新着待機中	received. waiting for new mail
+自分側保管役ー不通。再試行中	own mailbox unreachable. retrying
+自分側保管役ー登録失効。要再登録	own mailbox: registration lost. register again
+保管役ー未設定。双方起動中限定受信	no mailbox. receives only while both apps are open
+相手側保管役ー接続中	peer's mailbox: connecting
+暗号化・預入中	encrypting · depositing
+相手側保管役ー未設定。直接接続後ー送信	peer has no mailbox. sends after a direct link
+直接接続試行中。相手起動中: 数十秒	trying a direct link. peer open: tens of seconds
+直接接続試行中。相手起動後: 数十秒-数分	trying a direct link. once the peer opens: seconds to minutes
+相手接続ー待機中	waiting for peer
+送信中	sending
+接続待機	waiting to connect
+直接接続限定	direct link only
+現在 Snowflake 経由。設定変更（Snowflake）後、次回以降ー待機不要	now via Snowflake. set the route to Snowflake to skip this wait next time
+送信前時間差（上限）	delay before sending (max)
+即時送信。最速。両端回線監視時: 送受信時刻照合、相手推定可能	sends at once. fastest. a watcher of both lines can match the times and guess the peer
+0-上限間ランダム遅延後ー送信。送受信時刻照合ー困難化。アプリ終了時: 次回起動後送信	sends after a random delay up to the max. times are harder to match. if the app closes: sent after the next start
+時間差待機中。送信残	delayed. sends in
+即時送信	send at once
+相手側保管役ー不通。再試行待機中	peer's mailbox unreachable. waiting to retry
+再試行待機	waiting to retry
+時間差待機	delayed
+対面確認済	verified in person
+遠隔・合言葉	remote · passphrase
+紹介・未照合	introduced · unverified
+読取	scan
+相手端末ー本 QR 読取。以降 Bluetooth 自動進行	the peer scans this QR. Bluetooth does the rest
+相手端末ー本 QR 読取（複数枚自動切替）	the peer scans this QR (several codes, shown in turn)
+相手読取完了後「続行」	once the peer has scanned: "continue"
+本アプリ用 QR 以外。読取不可	not a QR of this app. cannot read
+遠隔登録: 段階「遠隔・合言葉」。対面照合後ー「対面確認済」	remote: level "remote · passphrase". becomes "verified in person" once compared face to face
+不一致 → 中止。対面確認済変更: 後日対面照合	differ → stop. to mark verified: compare in person later
+未送出ー残存。要アプリ継続起動	unsent mail left. keep the app open
+取消	cancel
+受信不能。要再登録	cannot receive. register again
+受信不能	cannot receive
+相手側新版。要アプリ更新	peer uses a newer version. update this app
+要更新	update needed
+新版作成。要アプリ更新	made by a newer version. update this app
+追加	add
+除外	remove
+退出	leave
+紹介先不一致。席維持	introduced key differs. seat kept
+未起動 7 日: 次回解錠時ー全データ消去。設定変更可	unopened 7 days: all data erased at the next unlock. adjustable in config
+PIN: パスコード同一不可	the PIN must differ from the passcode
+有効 残	valid for
+番号失効	number expired
+同期開始	sync started
+画面収録中。表示停止	screen is being recorded. display stopped
+接続中止	connection stopped
+登録中止	registration stopped
+中止不可。登録完了	too late to stop. registered
+QR 種別不一致。読取不可	wrong kind of QR. cannot read
+招待: 任意経路送付可。6 桁: 別経路必須	invitation: any channel. 6 digits: a different channel
+招待送付経路: 2 者間関係記録残存	the channel you send it by keeps a record that you two are linked
+invite: 相手接続ー待機中 ...	invite: waiting for peer ...
+invite: 鍵交換中 ...	invite: exchanging keys ...
+失効	expired
+ペアリング使用済。要保管役初期化	pairing already used. reset the mailbox
+紹介送信完了。双方承諾後成立	introduction sent. takes effect when both accept
+紹介者ー鍵差替可能。対面照合前: 「未照合」	the introducer could swap keys. "unverified" until compared in person
+絵記号準備中。相手接続後確定	symbols pending. fixed once the peer connects
+対面照合必須。通話経由照合不可	compare in person. not over a call
+不一致: 連絡先削除	differ: contact deleted
+招待	invite
+グループ	group
+相手初回着信待機。送信不可	waiting for the peer's first message. cannot send yet
+画像	picture
+音声	voice
+画像表示不可	cannot show picture
+写真一覧内元画像: 端末残存	the original stays in the device's photo library
+受領・既読返送	receipts (delivered · read)
+無効時: 相手側表示上限「送出済」	when off: the peer sees "sent" at most
+パスコード変更完了	passcode changed
+再入力不一致	entries differ
+未接続	not linked
+自分	me
+mailbox: 起動中 ...	mailbox: starting ...
+要端末ロック解除、アプリ継続起動、電源接続	keep the device unlocked, the app open and power connected
+mailbox: 公開保管役登録中 ...	mailbox: registering at public mailbox ...
+運営終了予定: 解除後、別保管役登録	closing soon: remove it, then register at another mailbox
+登録失効: 解除後、再登録	registration lost: remove it, then register again
+接続中	connecting
+登録用計算中	solving the registration puzzle
+登録情報送信中	sending registration
+公開保管役	public mailbox
+受取対象: 連絡先上限 100 人	serves up to 100 contacts
+mailbox: 解除中 ...	mailbox: removing ...
+.onion アドレス形式不正	malformed .onion address
+clock error: 端末現在時刻・記録時刻不一致。要時刻確認	clock error: device time and recorded time disagree. check the clock
+LOCAL 起動	start LOCAL
+モード	mode
+中継	relay
+書出完了	exported
+読込済ファイル: 要削除	delete the file you loaded
+仮名入力方式	kana input
+voice: 変換中 ...	voice: converting ...
+送信音声	outgoing voice
+上限到達。送信/取消	limit reached. send or cancel
+マイク権限ー未許可。録音不可。要端末設定「マイク」許可	no microphone permission. cannot record. turn on "Microphone" for this app in the device settings
+録音	record
+録音中断。破棄済	recording interrupted. discarded
+2 分	2 min
+10 分	10 min
+1 時間	1 h
+6 時間	6 h
+確認段階	verification levels
+対面確認済: 対面絵記号照合済	verified in person: symbols compared face to face
+遠隔・合言葉: 招待 + 合言葉登録	remote · passphrase: added by invitation + passphrase
+紹介・未照合: 紹介登録。紹介者ー鍵差替可能	introduced · unverified: added by introduction. the introducer could swap keys
+遠隔・紹介: 対面絵記号照合後ー「対面確認済」変更	remote · introduced: becomes "verified in person" once symbols are compared face to face
+状態	status
+待機: 端末内。未送出	waiting: on this device. not sent
+送出済: 保管役/相手回線引渡済。到達不明	sent: handed to a mailbox or the peer's line. arrival unknown
+到達: 相手端末受信済	delivered: on the peer's device
+既読: 相手表示済（音声: 再生済）	read: shown to the peer (voice: played)
+消去 MM:SS: 消去残時間	erase MM:SS: time until erased
+識別子	id
+a3f9:07c2 形式: 連絡先識別用。照合不可（照合: 絵記号）	a3f9:07c2 form: tells contacts apart. not for verifying (use the symbols)
+消去	erasing
+既読: 30 分後消去。送信側控: 既読通知到達 30 分後（不達時 7 日後）	read: erased after 30 min. sender's copy: 30 min after the read receipt arrives (7 days if none comes)
+未読: 7 日後消去	unread: erased after 7 days
+消去実行: アプリ起動中。終了中経過分ー次回解錠時	erasing runs while the app is open. what fell due while it was closed goes at the next unlock
+未起動: 設定日数経過後、次回解錠時ー全データ消去（初期値 7 日）	unopened: past the set days, all data is erased at the next unlock (default 7)
+パスコード 10 回不一致: 全データ消去	10 wrong passcodes: all data erased
+施錠	lock
+数字キー配列: 毎回変更。生体認証: 不使用	keypad order changes every time. no biometrics
+回線: 解錠後開始。アプリ終了: 施錠	the line starts after unlock. leaving the app locks it
+iPad ウインドウ表示: ホーム移動時ー施錠不発。離席前「施錠」	iPad windowed apps: going home does not lock. press lock before you leave
+音声・画像	voice · pictures
+送信音声: 初回録音時選択。変更: 設定	outgoing voice: chosen at the first recording. change: config
+音声変換: 端末内処理	voice change: done on the device
+画像・音声: アプリ内表示・再生限定。保存・共有不可	pictures · voice: shown and played in the app only. no saving or sharing
+本 OS: 画面撮影・録画阻止不可	this OS cannot block screenshots or recording
+最安全: 文字。音声変換後: 声紋鑑定ー特定可能性残存	safest: text. a changed voice may still be identified by voiceprint
+入力	input
+文字入力: アプリ内キーボード。変換学習・履歴ー不使用	typing: the app's own keyboard. no learning, no history
+鍵交換	key exchange
+番号: 相手画面疑似 ID ー同一行選択。疑似 ID: 毎回ランダム、認証機能ー非搭載	number: choose the row with the pseudo ID on the peer's screen. pseudo IDs are random each time and prove nothing
+QR 単独: 相互読取 3 回	QR only: scan each other, 3 times
+呼称: 本端末内保存。相手ー非送信	alias: kept on this device. never sent to the peer
+合言葉: 要別経路伝達。試行 1 回	passphrase: tell it by a different channel. one attempt
+グループ・一斉	groups · broadcast
+最大 12 人。各人宛ー個別暗号化送信。共有鍵ー不使用	up to 12. encrypted separately for each member. no shared key
+未登録者間: 作成者自動紹介（未照合登録）	members who are not contacts: introduced by the creator (unverified)
+一斉送信: 個別メッセージ形式ー到達	broadcast: arrives as an ordinary one-to-one message
+不在中着信ー7 日間保管。内容解読不可	keeps mail for 7 days while you are away. cannot read it
+保管役ー未設定: 双方アプリ起動中限定到達	no mailbox: arrives only while both apps are open
+インターネット不使用。近傍端末間ー封筒蓄積転送。切替: 「モード」	no internet. nearby devices store and forward envelopes. switch: "mode"
+文字・音声（10 秒以内）。画像・招待・保管役不可	text · voice (10 s max). no pictures, invitations or mailboxes
+全端末: 第三者封筒中継（内容解読不可）。24 時間保持	every device relays others' envelopes (cannot read them). kept 24 h
+電波検出: 利用者判明。遠距離不達。中継: アプリ起動中限定	radio can be detected: use is visible. no long range. relays only while the app is open
+時刻源: 端末時計。自動全消去: 端末時計依存	time source: device clock. auto-wipe follows the device clock
+保管専用・公開保管役	mailbox-only · public mailboxes
+保管専用: 初回設定時選択。連絡先ー不使用。別端末着信ー保管	mailbox-only: chosen at first setup. no contacts. keeps mail for another device
+公開保管役: 第三者運営。接続・預入時刻: 運営者可視	public mailbox: run by someone else. the operator sees connection and deposit times
+公開保管役受取対象: 連絡先上限 100 人。超過分: 直接接続/自分用保管役	a public mailbox serves up to 100 contacts. beyond that: direct link or your own mailbox
+ライセンス	licenses
+本アプリ: GPL-3.0-or-later。ソースコード: github.com/taronogu/sinsyo	this app: GPL-3.0-or-later. source code: github.com/taronogu/sinsyo
+運営	operator
+プライバシーポリシー: taronogu.com/apps/sinsyo/privacy.html	privacy policy: taronogu.com/apps/sinsyo/privacy.html
+問合先: taronogu.com/apps/sinsyo/support.html	contact: taronogu.com/apps/sinsyo/support.html
+Tor 実装 Arti: MIT / Apache-2.0	Tor implementation Arti: MIT / Apache-2.0
+仮名漢字変換辞書 Mozc: BSD 3-Clause。語彙: IPAdic 由来（NAIST、ICOT 表示条件）	kana-kanji dictionary Mozc: BSD 3-Clause. vocabulary from IPAdic (NAIST, ICOT notices)
+音声 libopus: BSD 3-Clause。音声変換 WORLD: 修正 BSD	voice libopus: BSD 3-Clause. voice change WORLD: modified BSD
+ブリッジ lyrebird: BSD、一部 GPL-3.0。Snowflake: BSD 3-Clause	bridges lyrebird: BSD, parts GPL-3.0. Snowflake: BSD 3-Clause
+登録用計算 equix / hashx: LGPL-3.0	registration puzzle equix / hashx: LGPL-3.0
+各ライセンス全文: 「全文」キー	full license texts: the "texts" key
+訂正	del
+保管専用化	mailbox-only
+直接接続	direct
+Snowflake 経由	via Snowflake
+obfs4 ブリッジ経由	via obfs4 bridge
+直接: Tor 利用、通信事業者判明	direct: your carrier sees Tor use
+Snowflake: ビデオ通話偽装。設定不要	Snowflake: looks like a video call. nothing to set
+obfs4: 入手済ブリッジ行貼付	obfs4: paste bridge lines you obtained
+本端末ー保管専用化	make this device mailbox-only
+別端末不在中着信ー7 日間保管	keeps another device's mail for 7 days while it is away
+通常利用復帰: 要全データ消去	back to normal use: wipe all data
+全消去	wipe all
+保管役 動作中	mailbox running
+保管役 停止中	mailbox stopped
+再試行	retry
+推奨: 「アクセスガイド」	advice: "Guided Access"
+所有者端末ーペアリング済	paired with the owner's device
+保管	storage
+保管量	stored
+保管期間	kept for
+10 分毎更新 · 1 回限定 · 第三者提示禁止	renewed every 10 min · single use · show no one else
+公開準備中（約 1 分）。読取不可	publishing (about 1 min). not ready to scan
+読取可。所有者端末: 「保管役 > QR 読取」	ready to scan. owner's device: "mailbox > scan"
+接続確認不可。再確認中。読取不可	cannot confirm the link. checking again. not ready to scan
+オニオンサービス公開処理中（通常 1 分以内）	publishing onion service (usually under 1 min)
+オニオンサービス接続確認済	onion service reachable
+オニオンサービス接続確認不可（再確認中）	onion service not reachable (checking again)
+保管役停止。保管中着信ー同時全消去	stops the mailbox. stored mail is erased with it
+所有者端末側: 要本保管役解除	on the owner's device: remove this mailbox
+復元不可	cannot be undone
+Tor 接続方法	Tor route
+次頁	next
+obfs4 ブリッジ · 1 行 1 件	obfs4 bridges · one a line
+本欄限定: 外部アプリ貼付可	this field only: paste from other apps works
+パスコード設定	set a passcode
+パスコード（再入力）	passcode (again)
+パニック削除 PIN（任意）	panic PIN (optional)
+数字 6-32 桁。8 桁以上推奨	6-32 digits. 8 or more advised
+同一数字再入力	type the same digits again
+空欄確定: 省略	enter with nothing typed: skip
+起動毎必須 · 10 回不一致: 全データ消去	asked at every start · 10 wrong: all data erased
+中止	stop
+経過 {0} 秒	{0} s elapsed
+一斉	broadcast
+設定	config
+連絡先ー未登録。「追加」ー登録	no contacts. register with "add"
+紹介	intro
+{0}人	{0} members
+番号表示	show number
+表示側	shows
+番号入力	type number
+入力側	types
+Bluetooth 使用 · 位置情報不使用	uses Bluetooth · no location
+相手	peer
+手順 1/3 番号	step 1/3 number
+番号生成	number made
+相手入力用番号	number for the peer to type
+相手入力待機	waiting for the peer to type
+手順 1/3 近接検出	step 1/3 finding
+探索中。要端末近接	searching. bring the devices close
+探索中	searching
+相手画面同一 ID ー選択	choose the ID shown on the peer's screen
+手順 2/3 番号	step 2/3 number
+{0} 接続済	{0} connected
+相手画面番号	number on the peer's screen
+不一致	differ
+続行	continue
+一致	match
+手順 3/3 登録	step 3/3 register
+手順 3/3 照合	step 3/3 compare
+鍵確立	keys agreed
+相手画面照合（順序同一）	compare with the peer's screen (same order)
+不一致 → 中間者介入。登録中止	differ → someone is in the middle. not registered
+省略	skip
+保存	save
+完了	done
+照合一致 · 登録	symbols match · registered
+呼称	alias
+名前	name
+直接	direct
+保管役経由	via mailbox
+{0}人 · 接続 {1}/{2}	{0} members · linked {1}/{2}
+{0} {1} 秒 · 発声禁止	{0} {1} s · do not say it aloud
+退室	back
+メッセージ	message
+送信	send
+1枚 {0}KB	1 picture {0}KB
+未配達	pending
+送出済	sent
+到達	delivered
+既読	read
+復帰	back
+同期	sync
+公開追加	add public
+QR 読取	scan
+登録済	registered
+未登録	none registered
+{0} · 解除	{0} · remove
+公開	public
+自分用	own
+PC 側 QR 読取	scan the computer's QR
+アドレス登録	register by address
+未起動時全消去	wipe when unopened
+認証	auth
+パスコード変更	change passcode
+表示	display
+文字サイズ	text size
+標準	standard
+小	small
+トーク背景	talk backdrop
+非表示	hidden
+操作音	key sounds
+ローマ字	romaji
+フリック	flick
+情報	info
+全消去実行（復元不可）	wipe now (cannot be undone)
+全データ消去	wipe all data
+通信	network
++ 追加	+ add
+対面 · 番号	in person · number
+対面 · QR	in person · QR
+遠隔 · 招待作成	remote · make invitation
+遠隔 · 招待読込	remote · read invitation
+作成済招待	invitations made
+QR 表示	show QR
+QR 単独表示	show QR only
+相互読取 3 回	scan each other, 3 times
+鍵交換 QR	key exchange QR
+手順 1/2 表示	step 1/2 show
+相手読取待機	waiting for the peer to scan
+相手 QR 読取	scan peer's QR
+以降 Bluetooth 自動進行	Bluetooth does the rest
+複数枚自動切替	several codes, shown in turn
+QR 探索中	looking for a QR
+合言葉 {0}	passphrase {0}
+未使用招待ー0 件	no unused invitations
+破棄実行	drop now
+破棄	drop
+送付	share
+待受	listen
+招待作成	make invitation
+合言葉 · 要別経路伝達	passphrase · tell it by a different channel
+試行 1 回	one attempt
+期限 	expires 
+招待送付	send invitation
+共有	share
+双方実行: 「待受」「招待読込」	both sides: "listen" and "read invitation"
+受領招待	invitation received
+本欄: 外部アプリ貼付可	this field: paste from other apps works
+招待読込	read invitation
+合言葉	passphrase
+要相手側同時間帯画面表示	the peer must have the screen open at the same time
+照合	compare
+改名	rename
+呼称:	alias:
+確認	level
+絵記号	symbols
+準備中	pending
+操作	actions
+削除実行	delete now
+削除	delete
+verify {0} --対面	verify {0} --in-person
+不一致 → 本連絡先削除	differ → this contact is deleted
+通話経由照合不可	do not compare over a call
+一言（任意）	a note (optional)
+双方表示	shown to both
+「{0}」	"{0}"
+{0} 発	from {0}
+intro --受信	intro --received
+保留	hold
+拒否	deny
+承諾	accept
+紹介者	introducer
+一言	note
+紹介 · 対面照合前未照合	introduced · unverified until compared in person
+作成	create
+グループ名	group name
+名前:	name:
+メンバー	members
++ 自分 / {0}	+ me / {0}
+未登録者間: 自動紹介	members who are not contacts: introduced automatically
+参加	join
+他メンバー: 連絡先追加（未照合）	other members: added as contacts (unverified)
+送信内容: 全メンバー到達	what you send reaches every member
+除外実行	remove now
+未接続: 紹介成立待機。成立前ー送信不可	not linked: waiting for the introduction. cannot send until then
+退出実行	leave now
+追加対象連絡先	contacts to add
+全選択	select all
+send --一斉	send --all
+{0} 通ー個別送信	{0} messages, sent one by one
+宛先	to
+終了	exit
+現行パスコード	current passcode
+新パスコード	new passcode
+新パスコード（再入力）	new passcode (again)
+パニック削除 PIN	panic PIN
+数字 6-32 桁	6-32 digits
+空欄確定: 現状維持	enter with nothing typed: keep as is
+男性	male
+女性	female
+機械	machine
+未選択	not chosen
+現在	current
+初回	first time
+送信音声選択	choose outgoing voice
+対面記号照合済	symbols compared in person
+遠隔。招待 + 合言葉登録	remote. invitation + passphrase
+紹介登録	added by introduction
+未読数	unread count
+未配達・待機	pending · waiting
+送出済。到達不明	sent. arrival unknown
+音声。▶ 再生	voice. ▶ play
+時間	time
+消去残時間	time until erased
+期限残時間	time until expiry
+未起動時全消去残日数	days until wipe when unopened
+回線	line
+接続済	connected
+接続中 · 失敗	connecting · failed
+ローカル。近傍台数	local. devices nearby
+連絡先識別用。照合不可（照合: 絵記号）	tells contacts apart. not for verifying (use the symbols)
+全文	texts
+({0}/{1}) ↓ 次頁	({0}/{1}) ↓ next
+登録	register
+公式	official
+.onion アドレス	.onion address
+公式一覧: 更新中	official list: updating
+運営者可視: 接続時刻、箱数、預入時刻	the operator sees: connection times, box count, deposit times
+不可視: 内容、連絡先、IP アドレス	does not see: content, contacts, IP address
+登録時ー計算（数十秒）。未接続 37 日ー消滅	a puzzle at registration (tens of seconds). gone after 37 days unconnected
+解除	remove
+保管中未受信分: 破棄	stored mail not yet collected: discarded
+連絡先通知	contacts are told
+切替	switch
+Tor · 文字 / 音声 / 画像 · 保管役	Tor · text / voice / pictures · mailboxes
+BLE · 文字 / 音声 10s · 蓄積転送	BLE · text / voice 10s · store and forward
+BLE 送信開始	BLE sending starts
+· 近傍検出可能	· detectable nearby
+第三者封筒中継・一時保管	relays and holds others' envelopes
+時刻源: 端末時計	time source: device clock
+· Tor 検証ー不使用	· not checked against Tor
+Tor · 保管役 · 画像 · 招待: 停止	Tor · mailboxes · pictures · invitations: stopped
+切替後ー施錠	locks after switching
+選択中	selected
+書出	export
+読込	load
+自分宛	for me
+自分送出	from me
+保持	held
+受渡	passed
+送出 / 受領	sent / received
+近傍	nearby
+端末	devices
+{0} 台	{0}
+ファイル	file
+保管分全件	all held envelopes
+貼付	paste
+Bluetooth 使用不可	Bluetooth unavailable
+Bluetooth 権限ー未許可。交換不可。要端末設定「付近のデバイス」許可	no Bluetooth permission. exchange unavailable. turn on "Nearby devices" for this app in the device settings
+送信可能メンバー: 不在	no member can be reached
+文字数超過。要分割送信	too long. split it
+マイク使用不可。他アプリ使用中	microphone busy. another app is using it
+外部キーボード使用不可	external keyboards cannot be used
+電波検出: 利用者判明。遠距離不達	radio can be detected: use is visible. no long range
+QR 読取 ZXing: Apache-2.0	QR scanning ZXing: Apache-2.0
+書体 M PLUS 1 Code: SIL OFL 1.1。アイコン Lucide: ISC	typeface M PLUS 1 Code: SIL OFL 1.1. icons Lucide: ISC
+アプリ配布	share app
+受領側: 署名指紋照合	receiver: compare the signing fingerprint
+保管役動作中	mailbox running
+通知表示中、アプリ終了後動作継続。要電源接続。端末再起動後: 要アプリ起動	keeps running after the app is closed, with a notice shown. keep power connected. after a device restart: open the app
+近傍端末間封筒中継中	relaying envelopes between nearby devices
+Bluetooth 権限ー未許可。LOCAL 動作不可	no Bluetooth permission. LOCAL cannot run
+ 紹介 	 intro 
+未読	unread
+確認 	level 
+ 紹介 · 対面照合前未照合	 introduced · unverified until compared in person
+署名指紋 SHA-256	signing fingerprint SHA-256
+Android 専用。iOS 引渡不可	Android only. cannot be passed to an iPhone
+施錠中・終了後: 通知表示、中継継続	while locked or closed: a notice is shown and relaying goes on
+カメラ	camera
+マイク	microphone
+カメラ用途: QR 読取限定（鍵交換、招待、保管役）	camera: only to scan QR codes (key exchange, invitations, mailboxes)
+映像: 保存・送信なし	the picture is not saved or sent
+マイク用途: 音声メッセージ録音限定	microphone: only to record voice messages
+録音: 端末内変換。ファイル保存なし	recordings are changed on the device. no file is saved
+続行後: 端末側許可確認	after "continue": the device asks for permission
+本アプリ	this app
+同梱物	bundled
+Rust 部品	Rust crates
+Go 部品	Go modules
+Android 部品	Android libraries
+起動失敗。端末空容量確認後ー再起動	could not start. check the free space on the device, then open the app again

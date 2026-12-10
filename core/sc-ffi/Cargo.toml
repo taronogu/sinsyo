@@ -1,0 +1,54 @@
+[package]
+name = "sc-ffi"
+description = "UniFFI bindings for Kotlin and Swift."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# The generated scaffolding needs `unsafe`, so the workspace lint table is not used here.
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bindgen.rs"
+required-features = ["cli"]
+
+[features]
+cli = ["uniffi/cli"]
+android_logger = ["dep:android_logger", "dep:tracing"]
+
+[dependencies]
+log = "0.4.35"
+sc-crypto = { path = "../sc-crypto" }
+sc-engine = { path = "../sc-engine" }
+sc-image = { path = "../sc-image" }
+sc-ime = { path = "../sc-ime" }
+sc-voice = { path = "../sc-voice" }
+sc-kx = { path = "../sc-kx" }
+sc-mailbox = { path = "../sc-mailbox" }
+sc-mailboxd = { path = "../sc-mailboxd" }
+sc-proto = { path = "../sc-proto" }
+qrcode = { version = "0.14", default-features = false }
+sc-store = { path = "../sc-store" }
+sc-tor = { path = "../sc-tor" }
+thiserror = "2"
+tokio = { version = "1", features = ["rt-multi-thread", "time", "macros"] }
+uniffi = "0.32"
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = { version = "0.15.1", optional = true }
+# With no subscriber set, Arti's tracing lines come out through `log`.
+# 受け手を設定しなければ、Arti の tracing の行が `log` から出る。
+tracing = { version = "0.1", features = ["log"], optional = true }
+
+[dev-dependencies]
+sc-e2e = { path = "../sc-e2e" }
+sc-crypto = { path = "../sc-crypto" }
+sc-store = { path = "../sc-store" }
+tempfile = "3.27.0"

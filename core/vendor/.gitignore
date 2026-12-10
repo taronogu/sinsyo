@@ -1,0 +1,4 @@
+Cargo.lock
+# Arti has a source folder of this name; the rule for build output would hide it.
+# Arti に、この名前のソースのフォルダーがある。ビルド生成物の規則で隠れないようにする。
+!**/src/build/

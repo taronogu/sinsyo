@@ -1,0 +1,21 @@
+[package]
+name = "sc-voice"
+description = "Voice messages: voice changer, Opus codec and packed format (spec 8.3.1)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# Safe bindings to libopus; `opusic-sys` builds its bundled libopus 1.6.1.
+# libopus の安全なバインディング。`opusic-sys` が同梱の libopus 1.6.1 をビルドする。
+opus = "0.4.0"
+sc-world-sys = { version = "0.1.0", path = "world-sys" }
+thiserror = "2.0.21"
+# Wipes the recording from memory after use (spec 8.4).
+# 使い終えた録音をメモリから消す（仕様 8.4）。
+zeroize = "1.9.1"

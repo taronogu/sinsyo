@@ -1,0 +1,5 @@
+/* The reasons shown in the system's permission dialogs. OS の権限のダイアログに出る理由。 */
+"NSBluetoothAlwaysUsageDescription" = "対面での鍵交換と、ローカルモードでの近くの端末との受け渡しに使います。";
+"NSCameraUsageDescription" = "鍵交換、招待、保管役機器の QR コードを読み取るために使います。";
+"NSMicrophoneUsageDescription" = "音声メッセージを録音するために使います。録音は端末内で変換し、ファイルには保存しません。";
+"NSLocalNetworkUsageDescription" = "Snowflake 経由の接続で、中継の候補が同じネットワーク内にある場合に使います。許可しなくても接続できます。";

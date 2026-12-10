@@ -1,0 +1,5 @@
+/* The reasons shown in the system's permission dialogs. OS の権限のダイアログに出る理由。 */
+"NSBluetoothAlwaysUsageDescription" = "Used to exchange keys in person and, in local mode, to pass messages between nearby devices.";
+"NSCameraUsageDescription" = "Used to scan QR codes for key exchange, invitations and mailbox devices.";
+"NSMicrophoneUsageDescription" = "Used to record voice messages. Recordings are converted on the device and are not saved as files.";
+"NSLocalNetworkUsageDescription" = "Used by Snowflake connections when a relay candidate is on the same network. Connections work without it.";

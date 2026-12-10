@@ -1,0 +1,51 @@
+[package]
+name = "sc-mailboxd"
+description = "The PC mailbox app: an onion service that keeps blobs for its owner (spec 6)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "sc-mailbox"
+path = "src/main.rs"
+
+[[bin]]
+name = "sc-directory"
+path = "src/bin/sc-directory.rs"
+
+[dependencies]
+# Free and total space of the disk: a public mailbox stops taking
+# registrations and deposits before it is full (spec 6.5.3).
+# ディスクの空きと全体の容量。公開の預かり役は、一杯になる前に登録と預け入れを止める。
+fs4 = { version = "1.1", default-features = false, features = ["sync"] }
+log = "0.4.35"
+env_logger = { version = "0.11", default-features = false, features = ["humantime"] }
+qrcode = { version = "0.14", default-features = false }
+sc-crypto = { path = "../sc-crypto" }
+sc-engine = { path = "../sc-engine" }
+sc-mailbox = { path = "../sc-mailbox" }
+sc-tor = { path = "../sc-tor" }
+thiserror = "2"
+# With no subscriber set, Arti's tracing lines come out through `log`.
+# 受け手を設定しなければ、Arti の tracing の行が `log` から出る。
+tracing = { version = "0.1", features = ["log"] }
+tokio = { version = "1", features = ["io-util", "rt-multi-thread", "macros", "time", "sync", "signal"] }
+
+# A plain `fsync`. On Apple systems std's `sync_all` also makes the drive
+# empty its cache: 6 ms a call against 0.03 ms (measured), and every other
+# writer waits meanwhile.
+# 通常の `fsync`。Apple の OS では、標準の `sync_all` はドライブのキャッシュまで書き出させる。
+# 1 回 6 ミリ秒（`fsync` は 0.03 ミリ秒。実測）かかり、その間、ほかの書き込みも待たされる。
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1", default-features = false, features = ["fs", "std"] }
+
+[dev-dependencies]
+# The in-memory network, to serve connections in tests.
+# メモリー上のネットワーク。試験で接続に応えるために使う。
+sc-e2e = { path = "../sc-e2e" }
+tempfile = "3"

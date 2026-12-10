@@ -1,0 +1,149 @@
+name: ScTerm
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  # Every language but Japanese reads English (ScTerm/L10n.swift).
+  # 日本語以外の言語では英語で出す。
+  developmentLanguage: en
+settings:
+  base:
+    # The signing team is the builder's own: xcodegen reads it from the environment.
+    # 署名のチームはビルドする人のもの。xcodegen が環境変数から読む。
+    DEVELOPMENT_TEAM: ${SC_TEAM_ID}
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: 47
+    # The hooks for automated tests are compiled in only when a build passes
+    # SC_TEST_FLAG=SC_TEST (tools/build-ios.sh does, unless SC_RELEASE=1).
+    # 自動試験用の仕掛けは、ビルドが SC_TEST_FLAG=SC_TEST を渡したときだけ入る
+    # （tools/build-ios.sh が渡す。SC_RELEASE=1 のときは除く）。
+    SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) $(SC_TEST_FLAG)
+targets:
+  ScTerm:
+    type: application
+    platform: iOS
+    sources:
+      - ScTerm
+      - Generated/sc_ffi.swift
+      - Resources
+      # The English wording, shared with the Android app.
+      # 英語の文言。Android 版と共通。
+      - path: ../l10n/en.tsv
+        buildPhase: resources
+      # The licence texts, kept as a folder (tools/collect-licenses.py).
+      # ライセンス文。フォルダーのまま入れる。
+      - path: Generated/licenses
+        type: folder
+    dependencies:
+      # obfs4 and Snowflake, a static library: linked, not embedded
+      # (tools/build-pt-ios.sh; tools/build-ios.sh copies it here).
+      # obfs4 と Snowflake。静的ライブラリなので、組み込まずにリンクする。
+      - framework: build/pt/IPtProxy.xcframework
+        embed: false
+      # Go's name resolver calls into it. Go の名前解決が使う。
+      - sdk: libresolv.tbd
+    info:
+      path: ScTerm/Info.plist
+      properties:
+        CFBundleDisplayName: SINSYO
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # The screens are black: a launch screen in the system's colour flashes white first.
+        # 画面は黒。OS の色の起動画面だと、最初に白く光る。
+        UILaunchScreen:
+          UIColorName: LaunchBack
+        ITSAppUsesNonExemptEncryption: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIAppFonts: [MPLUS1Code.ttf]
+        NSBluetoothAlwaysUsageDescription: Used to exchange keys in person and, in local mode, to pass messages between nearby devices.
+        NSCameraUsageDescription: Used to scan QR codes for key exchange, invitations and mailbox devices.
+        NSMicrophoneUsageDescription: Used to record voice messages. Recordings are converted on the device and are not saved as files.
+        NSLocalNetworkUsageDescription: Used by Snowflake connections when a relay candidate is on the same network. Connections work without it.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.taronoguchi.sc
+        # iPhone only: the screens are upright, and an iPad app must take any
+        # size and turn (iOS 27 SDK). An iPad runs it as an iPhone app.
+        # iPhone 専用。画面は縦だけで、iPad 用のアプリは大きさと向きを問わず動く必要がある。
+        # iPad では、iPhone 用のアプリとして動く。
+        TARGETED_DEVICE_FAMILY: "1"
+        # Drawn by tools/make-icon.py. tools/make-icon.py が描く。
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # The Rust core, built by tools/build-ios.sh. Rust の共通部品。
+        SWIFT_INCLUDE_PATHS: $(PROJECT_DIR)/Generated/ffi
+        LIBRARY_SEARCH_PATHS: $(PROJECT_DIR)/build/rust/$(SC_RUST_TARGET)
+        # The voice changer inside the core is C++. 共通部品の中の声の加工は C++。
+        OTHER_LDFLAGS: -lsc_ffi -lc++
+        "SC_RUST_TARGET[sdk=iphoneos*]": aarch64-apple-ios
+        "SC_RUST_TARGET[sdk=iphonesimulator*]": aarch64-apple-ios-sim
+        # The core is built for Apple-silicon simulators only. 共通部品は Apple シリコンのシミュレーター用だけ。
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+  # Every screen with made-up data, to check the looks on a device: the app's
+  # own screens over a stand-in model (ios/Mock). No Tor, no radio, no storage.
+  # 全ての画面を、作ったデータで出す。端末での見え方の確認用。アプリの画面を、代わりの
+  # モデルの上で動かす。Tor、無線、保存は使わない。
+  ScTermMock:
+    type: application
+    platform: iOS
+    sources:
+      - path: ScTerm
+        excludes: [Model.swift, Info.plist]
+      - Mock
+      - Generated/sc_ffi.swift
+      - Resources
+      - path: ../l10n/en.tsv
+        buildPhase: resources
+      - path: Generated/licenses
+        type: folder
+    dependencies:
+      - framework: build/pt/IPtProxy.xcframework
+        embed: false
+      - sdk: libresolv.tbd
+    info:
+      path: Mock/Info.plist
+      properties:
+        CFBundleDisplayName: sc 全画面
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # The screens are black: a launch screen in the system's colour flashes white first.
+        # 画面は黒。OS の色の起動画面だと、最初に白く光る。
+        UILaunchScreen:
+          UIColorName: LaunchBack
+        ITSAppUsesNonExemptEncryption: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIAppFonts: [MPLUS1Code.ttf]
+        NSCameraUsageDescription: QR の読取画面の見え方を確認するために使います。
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.taronoguchi.sc.mock
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: $(inherited) SC_MOCK
+        SWIFT_INCLUDE_PATHS: $(PROJECT_DIR)/Generated/ffi
+        LIBRARY_SEARCH_PATHS: $(PROJECT_DIR)/build/rust/$(SC_RUST_TARGET)
+        OTHER_LDFLAGS: -lsc_ffi -lc++
+        "SC_RUST_TARGET[sdk=iphoneos*]": aarch64-apple-ios
+        "SC_RUST_TARGET[sdk=iphonesimulator*]": aarch64-apple-ios-sim
+        "EXCLUDED_ARCHS[sdk=iphonesimulator*]": x86_64
+  ScTermUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [ScTermUITests]
+    dependencies:
+      - target: ScTerm
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.taronoguchi.sc.uitests
+        GENERATE_INFOPLIST_FILE: true
+schemes:
+  ScTerm:
+    build:
+      targets:
+        ScTerm: all
+        ScTermUITests: [test]
+    test:
+      targets: [ScTermUITests]
+  ScTermMock:
+    build:
+      targets:
+        ScTermMock: all

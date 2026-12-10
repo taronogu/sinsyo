@@ -1,0 +1,23 @@
+[package]
+name = "sc-mailbox"
+description = "Mailbox protocol: requests, server state, box numbers (spec 6)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+# The puzzle that registering at a public mailbox costs (spec 6.5.3).
+# LGPL-3.0-only. Without the default `compiler` feature: the hash programs
+# are interpreted, so nothing a mailbox sends is turned into machine code.
+# 公開の預かり役への登録に課す問題。LGPL-3.0-only。既定の `compiler` は使わない。ハッシュの
+# プログラムは解釈実行し、預かり役が送ったものから機械語を作らない。
+equix = { version = "0.8.1", default-features = false }
+minicbor = { version = "2.3.1", features = ["alloc", "derive"] }
+sc-crypto = { path = "../sc-crypto" }
+sc-proto = { path = "../sc-proto" }
+thiserror = "2"
