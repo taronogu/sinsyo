@@ -105,6 +105,10 @@ build_mac() {
     # Both CPUs in one file, so that one download serves every Mac.
     # 両 CPU を 1 つのファイルに入れる。どの Mac でも同じ配布物で動く。
     (cd "$CORE" && rustup target add aarch64-apple-darwin x86_64-apple-darwin)
+    # A library found on this Mac would be linked by its path here, and the
+    # app would not start on another Mac.
+    # この Mac にあるライブラリーを使うと、その場所ごとリンクされ、他の Mac で起動しない。
+    export LZMA_API_STATIC=1
     build build --target aarch64-apple-darwin
     build build --target x86_64-apple-darwin
     rm -rf "$app"
@@ -112,6 +116,11 @@ build_mac() {
     lipo -create -output "$app/Contents/MacOS/$BIN" \
         "$CARGO_TARGET_DIR/aarch64-apple-darwin/release/$BIN" \
         "$CARGO_TARGET_DIR/x86_64-apple-darwin/release/$BIN"
+    foreign=$(otool -arch all -L "$app/Contents/MacOS/$BIN" | awk -F'\t' 'NF > 1 && $2 !~ "^(/System/|/usr/lib/)" { print $2 }')
+    if [ -n "$foreign" ]; then
+        echo "libraries that are not part of macOS: $foreign" >&2
+        exit 1
+    fi
     helper darwin arm64 "$OUT/lyrebird-arm64"
     helper darwin amd64 "$OUT/lyrebird-amd64"
     lipo -create -output "$app/Contents/MacOS/lyrebird" "$OUT/lyrebird-arm64" "$OUT/lyrebird-amd64"
