@@ -192,7 +192,7 @@ class MainActivity : ComponentActivity() {
             Screen.KxName -> KxNameScreen(model)
             is Screen.Chat -> ChatScreen(model, screen, ::pickPicture, ::record)
             Screen.Mailboxes -> MailboxScreen(model) { withCamera { model.openScanner(ScanFor.Mailbox) } }
-            Screen.Settings -> SettingsScreen(model)
+            Screen.Settings -> SettingsScreen(model, ::openPolicy)
             Screen.Reroute -> RerouteScreen(model)
             Screen.Add -> AddScreen(model)
             Screen.QrRole -> QrRoleScreen(model, ::withBluetooth, ::withCamera)
@@ -369,6 +369,16 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun apkFile() = java.io.File(applicationInfo.sourceDir)
+
+    /** Opens the privacy policy in the device's browser. 端末のブラウザで、プライバシーポリシーを開く。 */
+    private fun openPolicy() {
+        away.leaveFor()
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(policyUrl())))
+        } catch (missing: android.content.ActivityNotFoundException) {
+            model.say(R_NO_BROWSER)
+        }
+    }
 
     /** SHA-256 of the certificate this build is signed with, in hex. このビルドの署名の証明書の SHA-256（16 進）。 */
     private fun signatureFingerprint(): String {

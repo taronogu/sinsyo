@@ -43,6 +43,10 @@ if [ "${SC_RELEASE:-0}" = 1 ]; then
     HOOKS=""
 fi
 . "$ROOT/tools/build-paths.sh"
+# cargo-ndk leaves a newer copy in place: after the other kind of build, the
+# library would stay that kind's.
+# cargo-ndk は、新しい写しを上書きしない。別の種類のビルドの後だと、その種類のまま残る。
+rm -f "$JNI/arm64-v8a/libsc_ffi.so"
 # shellcheck disable=SC2086
 RUSTFLAGS="$SC_RUSTFLAGS" CFLAGS_aarch64_linux_android="$SC_CFLAGS" CXXFLAGS_aarch64_linux_android="$SC_CFLAGS" \
     cargo ndk -t arm64-v8a --platform 31 -o "$JNI" build -q -p sc-ffi --release $DIAGNOSTICS

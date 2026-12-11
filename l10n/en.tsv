@@ -510,3 +510,6 @@ Rust 部品	Rust crates
 Go 部品	Go modules
 Android 部品	Android libraries
 起動失敗。端末空容量確認後ー再起動	could not start. check the free space on the device, then open the app again
+プライバシーポリシー	privacy policy
+外部ブラウザ起動（Tor 非経由）	open in browser (not over Tor)
+ブラウザ未検出	no browser found

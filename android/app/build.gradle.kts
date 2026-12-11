@@ -34,7 +34,7 @@ android {
         // Android 12 以上: 位置情報の権限なしで BLE を走査できる。
         minSdk = 31
         targetSdk = 36
-        versionCode = 121
+        versionCode = 122
         versionName = "0.1"
         buildConfigField("boolean", "TEST_HOOKS", testHooks.toString())
         ndk { abiFilters += "arm64-v8a" }

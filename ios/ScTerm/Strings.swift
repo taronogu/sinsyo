@@ -138,6 +138,10 @@ enum R {
     static let fileSaved = t("書出完了")
     static let fileDelete = t("読込済ファイル: 要削除")
     static let kanaKeys = t("仮名入力方式")
+    static let policy = t("プライバシーポリシー")
+    static let policyOpen = t("外部ブラウザ起動（Tor 非経由）")
+    /// The policy page, in the app's language. アプリの言語の、ポリシーのページ。
+    static let policyUrl = "https://taronogu.com/apps/sinsyo/privacy.html?lang=" + (ScreenLanguage.current == .japanese ? "ja" : "en")
     static let voiceEncoding = t("voice: 変換中 ...")
     static let voicePreset = t("送信音声")
     static let voiceFull = t("上限到達。送信/取消")

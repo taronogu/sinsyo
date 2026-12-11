@@ -247,6 +247,16 @@ val HELP_PAGES get() = listOf(
 )
 
 val R_SHARE_APP get() = t("アプリ配布")
+val R_POLICY get() = t("プライバシーポリシー")
+val R_POLICY_OPEN get() = t("外部ブラウザ起動（Tor 非経由）")
+val R_NO_BROWSER get() = t("ブラウザ未検出")
+
+/** The policy page, in the app's language. アプリの言語の、ポリシーのページ。 */
+fun policyUrl(): String {
+    val language = if (ScreenLanguage.current == ScreenLanguage.JAPANESE) "ja" else "en"
+
+    return "https://taronogu.com/apps/sinsyo/privacy.html?lang=$language"
+}
 val R_SHARE_APP_NOTE get() = t("受領側: 署名指紋照合")
 
 val R_PUBLIC_JOINING get() = t("mailbox: 公開保管役登録中 ...")

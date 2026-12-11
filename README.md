@@ -67,8 +67,13 @@ your own there to sign with your own account.
 
     tools/build-mailbox-app.sh mac        # or: windows, linux
 
-The output is under `build/mailbox-app/`. The same mailbox without a window:
+The output is under `build/mailbox-app/`; the macOS app holds both CPU
+types. The same mailbox without a window:
 `cargo build --release -p sc-mailboxd` in `core/`.
+
+`tools/package-mailbox-app.sh windows|linux|mac` packs a build into the file
+offered for download (`build/mailbox-app/dist/`). The macOS one is signed
+with a Developer ID and notarised; the script names the variables it reads.
 
 ### Builds for others
 

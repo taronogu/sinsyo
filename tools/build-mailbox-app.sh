@@ -1,13 +1,13 @@
 #!/bin/sh
 # Builds the PC mailbox app (core/sc-mailbox-app) with the bridge helper
 # (lyrebird, from the same pinned source as tools/build-pt.sh) beside it:
-#   mac      build/mailbox-app/mac/SINSYO Keeper.app (this Mac, ad-hoc signed)
+#   mac      build/mailbox-app/mac/SINSYO Keeper.app (universal, ad-hoc signed)
 #   windows  build/mailbox-app/windows/                  (x86_64, cross-compiled)
 #   linux    build/mailbox-app/linux-x86_64/, linux-aarch64/
 # Needs: the Rust toolchain of core/rust-toolchain.toml, Go; for windows and
 # linux also zig and cargo-zigbuild.
 # PC の預かり専用アプリを、偽装ブリッジ用のプログラム（lyrebird。tools/build-pt.sh と同じ、
-# 版を固定したソース）と一緒にビルドする。macOS はこの Mac 用の .app（署名はアドホック）、
+# 版を固定したソース）と一緒にビルドする。macOS は両 CPU 用の .app（署名はアドホック）、
 # Windows と Linux はクロスコンパイル。
 set -eu
 
@@ -102,11 +102,20 @@ build_mac() {
         exit 1
     fi
 
-    build build
+    # Both CPUs in one file, so that one download serves every Mac.
+    # 両 CPU を 1 つのファイルに入れる。どの Mac でも同じ配布物で動く。
+    (cd "$CORE" && rustup target add aarch64-apple-darwin x86_64-apple-darwin)
+    build build --target aarch64-apple-darwin
+    build build --target x86_64-apple-darwin
     rm -rf "$app"
     mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
-    cp "$CARGO_TARGET_DIR/release/$BIN" "$app/Contents/MacOS/$BIN"
-    helper darwin "$(go env GOHOSTARCH)" "$app/Contents/MacOS/lyrebird"
+    lipo -create -output "$app/Contents/MacOS/$BIN" \
+        "$CARGO_TARGET_DIR/aarch64-apple-darwin/release/$BIN" \
+        "$CARGO_TARGET_DIR/x86_64-apple-darwin/release/$BIN"
+    helper darwin arm64 "$OUT/lyrebird-arm64"
+    helper darwin amd64 "$OUT/lyrebird-amd64"
+    lipo -create -output "$app/Contents/MacOS/lyrebird" "$OUT/lyrebird-arm64" "$OUT/lyrebird-amd64"
+    rm "$OUT/lyrebird-arm64" "$OUT/lyrebird-amd64"
     licenses "$app/Contents/Resources/licenses" mac
     mac_icon "$app/Contents/Resources/$ICON_FILE"
     cat > "$app/Contents/Info.plist" <<EOF

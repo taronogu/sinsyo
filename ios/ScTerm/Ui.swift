@@ -1848,7 +1848,9 @@ private enum Setting {
 
 struct SettingsScreen: View {
     @EnvironmentObject private var model: Model
+    @Environment(\.openURL) private var openURL
     @State private var wipe = Confirm()
+    @State private var policy = Confirm()
     @State private var open: Setting?
 
     var body: some View {
@@ -1901,6 +1903,13 @@ struct SettingsScreen: View {
                     }
                     Sec(t("情報"))
                     Ln(label: "version", value: version, valueColor: Term.dim)
+                    // The browser does not go over Tor: the second press opens it.
+                    // ブラウザは Tor を通らない。2 回目の押下で開く。
+                    Ln(label: policy.armed ? R.policyOpen : R.policy, valueColor: Term.dim) {
+                        if policy.pressed(), let url = URL(string: R.policyUrl) {
+                            openURL(url)
+                        }
+                    }
                     Ln(label: wipe.armed ? t("全消去実行（復元不可）") : t("全データ消去"), labelColor: Term.red, valueColor: Term.red) {
                         if wipe.pressed() {
                             model.wipeNow()

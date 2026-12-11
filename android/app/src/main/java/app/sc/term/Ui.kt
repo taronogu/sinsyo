@@ -1574,8 +1574,9 @@ private fun <T> Picks(options: List<Pair<T, String>>, chosen: T, pick: (T) -> Un
 private val ON_OFF = listOf(true to "on", false to "off")
 
 @Composable
-fun SettingsScreen(model: Model) {
+fun SettingsScreen(model: Model, openPolicy: () -> Unit) {
     val wipe = remember { Confirm() }
+    val policy = remember { Confirm() }
     var open by remember { mutableStateOf<Setting?>(null) }
     val toggle = { setting: Setting -> open = if (open == setting) null else setting }
 
@@ -1627,6 +1628,13 @@ fun SettingsScreen(model: Model) {
             Ln("version", "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})", valueColor = Term.Dim)
             // Android only: the app hands its own APK over (spec 20). Android だけ。アプリ自身の APK を渡す。
             Ln(R_SHARE_APP, valueColor = Term.Dim) { model.go(Screen.ShareApp) }
+            // The browser does not go over Tor: the second press opens it.
+            // ブラウザは Tor を通らない。2 回目の押下で開く。
+            Ln(if (policy.armed) R_POLICY_OPEN else R_POLICY, valueColor = Term.Dim) {
+                if (policy.pressed()) {
+                    openPolicy()
+                }
+            }
             Ln(if (wipe.armed) t("全消去実行（復元不可）") else t("全データ消去"), labelColor = Term.Red, valueColor = Term.Red) {
                 if (wipe.pressed()) model.wipeNow()
             }
